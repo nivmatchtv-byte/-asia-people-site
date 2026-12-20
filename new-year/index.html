@@ -47,7 +47,7 @@ summary{cursor:pointer;font-family:var(--display);font-size:22px;font-weight:600
 .contact{background:var(--paper);color:var(--ink)}.contact .btn{border-color:var(--ink)}
 .contact ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:8px;font-size:17px}.contact li span:first-child{display:inline-block;min-width:110px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6b5f57}
 footer{padding:28px 0 40px;font-size:13px;color:var(--muted)}
-.lb{position:fixed;inset:0;background:rgba(10,8,8,.96);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;width:auto;object-fit:contain}
+.lb{position:fixed;inset:0;background:rgba(10,8,8,.97);display:none;z-index:50}.lb.on{display:block}.lb .strip{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}.lb .strip::-webkit-scrollbar{display:none}.lb .sl{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:56px 8px}.lb .sl img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}.lb button{position:absolute;background:rgba(20,17,17,.7);color:#fff;border:0;font-size:28px;width:48px;height:48px;cursor:pointer;z-index:2}.lb .x{top:6px;right:6px}.lb .pv{left:6px;top:50%;transform:translateY(-50%)}.lb .nx{right:6px;top:50%;transform:translateY(-50%)}.lb .cnt{position:absolute;top:18px;left:0;right:0;text-align:center;color:#ddd;font-size:14px;pointer-events:none}@media(max-width:760px){.lb .pv,.lb .nx{display:none}}
 @media(max-width:760px){.facts{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.grid{columns:2;column-gap:6px}.ph{margin-bottom:6px}}
 </style>
 <script>/* короткий адрес: убираем хвосты ?fbclid, ?utm_… из Instagram и Google */
@@ -115,15 +115,24 @@ try{if(location.search)history.replaceState(null,"",location.pathname+location.h
 </div></section>
 </main>
 <footer><div class="wrap">© 2026 Asia People · <span data-t="ru">Шёлк, сшито в Дананге</span><span data-t="en">Silk clothing sewn in Da Nang</span><span data-t="vi">Trang phục lụa may tại Đà Nẵng</span> · <a href="/">asia-people.com</a></div></footer>
-<div class="lb" id="lb"><img alt=""></div>
+<div class="lb" id="lb" role="dialog" aria-label="Photos"><div class="strip" id="strip"></div><div class="cnt" id="cnt"></div><button class="x" type="button" aria-label="Close">×</button><button class="pv" type="button" aria-label="Previous">‹</button><button class="nx" type="button" aria-label="Next">›</button></div>
 <script>
 {const L=["ru","en","vi"],root=document.documentElement,bs=document.querySelectorAll(".lang button");
 function set(l){if(!L.includes(l))l="ru";root.dataset.l=l;root.lang=l;bs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===l)));try{localStorage.setItem("ap-lang",l)}catch(e){}}
 let s=location.hash.slice(1);if(!L.includes(s)){try{s=localStorage.getItem("ap-lang")||"ru"}catch(e){s="ru"}}set(s);
 bs.forEach(b=>b.addEventListener("click",()=>set(b.dataset.lang)));
-const lb=document.getElementById("lb"),im=lb.querySelector("img");
-document.querySelectorAll("a.ph").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();im.src=a.getAttribute("href");lb.classList.add("on")}));
-lb.addEventListener("click",()=>{lb.classList.remove("on");im.removeAttribute("src")});}
+const lb=document.getElementById("lb"),st=document.getElementById("strip"),cnt=document.getElementById("cnt");let n=0;
+function upd(){const k=Math.round(st.scrollLeft/st.clientWidth);cnt.textContent=(k+1)+" / "+n}
+function open(a){const box=a.closest(".grid,.cards");const list=[...box.querySelectorAll("a")];n=list.length;const k=list.indexOf(a);
+st.innerHTML=list.map(x=>'<div class="sl"><img loading="lazy" alt="" src="'+x.getAttribute("href")+'"></div>').join("");
+lb.classList.add("on");document.body.style.overflow="hidden";st.scrollLeft=k*st.clientWidth;requestAnimationFrame(()=>{st.scrollLeft=k*st.clientWidth;upd()})}
+function close(){lb.classList.remove("on");st.innerHTML="";document.body.style.overflow=""}
+function go(d){st.scrollBy({left:d*st.clientWidth,behavior:"smooth"})}
+document.querySelectorAll("a.ph,a.card").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();open(a)}));
+st.addEventListener("scroll",upd,{passive:true});
+lb.querySelector(".x").addEventListener("click",close);lb.querySelector(".pv").addEventListener("click",()=>go(-1));lb.querySelector(".nx").addEventListener("click",()=>go(1));
+st.addEventListener("click",e=>{if(e.target===st||e.target.classList.contains("sl"))close()});
+addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});}
 </script>
 </body>
 </html>
