@@ -452,7 +452,7 @@ try{if(location.search)history.replaceState(null,"",location.pathname+location.h
       <p class="eyebrow">Контакты</p>
       <h2>Напишите нам</h2>
       <ul class="contacts">
-        <li><span class="k">Телефон</span><span>+84 37 443 15 28</span><span class="msg"><a href="https://wa.me/84374431528" target="_blank" rel="noopener">WhatsApp</a><a href="https://zalo.me/84374431528" target="_blank" rel="noopener">Zalo</a></span></li>
+        <li><span class="k">Телефон</span><span>+84 37 443 15 28</span><span class="msg"><a href="https://wa.me/84374431528" target="_blank" rel="noopener">WhatsApp</a><a href="https://zalo.me/0374431528" target="_blank" rel="noopener">Zalo</a></span></li>
         <li><span class="k">Telegram</span><a href="https://t.me/IrinaVadimovna" target="_blank" rel="noopener">@IrinaVadimovna</a></li>
         <li><span class="k">Instagram</span><a href="https://www.instagram.com/asia._people" target="_blank" rel="noopener">@asia._people</a></li>
         <li><span class="k">Email</span><!--email_off--><a href="mailto:nivmatchtv@gmail.com">nivmatchtv@gmail.com</a><!--/email_off--></li>
@@ -720,7 +720,7 @@ window.I18N = (function () {
         if (!form.name.trim() || !form.contact.trim()) { $('#f-err').textContent = tr('Заполните имя и контакт'); return; }
         var text = orderText(), how = x.dataset.send;
         if (how === 'wa') { window.open('https://wa.me/84374431528?text=' + encodeURIComponent(text), '_blank', 'noopener'); return; }
-        var url = how === 'zalo' ? 'https://zalo.me/84374431528' : 'https://t.me/IrinaVadimovna';
+        var url = how === 'zalo' ? 'https://zalo.me/0374431528' : 'https://t.me/IrinaVadimovna';
         var go = function () { $('#f-err').textContent = tr('Текст заказа скопирован. Вставьте его в чат.'); window.open(url, '_blank', 'noopener'); };
         try { navigator.clipboard.writeText(text).then(go, go); } catch (e) { go(); }
       };
