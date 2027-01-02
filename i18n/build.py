@@ -7,7 +7,7 @@ import re,glob,json,os,shutil,html as H
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup as B, Comment
 SITE='https://asia-people.com'
-L={'ko':('ko','ko_KR','Noto+Serif+KR'),'zh':('zh-CN','zh_CN','Noto+Serif+SC'),'zh-tw':('zh-TW','zh_TW','Noto+Serif+TC'),'ja':('ja','ja_JP','Noto+Serif+JP'),'th':('th','th_TH','Noto+Serif+Thai')}
+L={'ko':('ko','ko_KR','Noto+Serif+KR'),'zh':('zh-CN','zh_CN','Noto+Serif+SC'),'zh-tw':('zh-TW','zh_TW','Noto+Serif+TC'),'ja':('ja','ja_JP','Noto+Serif+JP'),'th':('th','th_TH','Noto+Serif+Thai'),'hi':('hi','hi_IN','Noto+Serif+Devanagari'),'id':('id','id_ID',None),'ms':('ms','ms_MY',None)}
 CYR=re.compile('[А-Яа-яЁё]'); norm=lambda s:re.sub(r'\s+',' ',s.strip()); J=json.JSONDecoder()
 src=['index.html']+sorted(f for f in glob.glob('*/**/index.html',recursive=True) if f.split('/')[0] not in L)
 pathof=lambda f:'/'+f[:-len('index.html')]
@@ -93,7 +93,7 @@ def build(f,l):
             e[a]=v
     o=str(d)
     o=o.replace('rel="stylesheet" href="/lang.css"','rel="stylesheet" href="/lang.css"',1)
-    o=o.replace('</head>',f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={font}:wght@700&display=swap">\n</head>',1)
+    if font: o=o.replace('</head>',f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={font}:wght@700&display=swap">\n</head>',1)
     if home:
         i=o.index('var D = ')+8; D,n=J.raw_decode(o[i:]); o=o[:i]+json.dumps({k:[v] for k,v in T['home'].items()},ensure_ascii=False)+o[i+n:]
         i=o.index('var P = ')+8; P,n=J.raw_decode(o[i:])

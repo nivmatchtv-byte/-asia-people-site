@@ -14,8 +14,9 @@ html[data-sl="zh"]{--display:"Cormorant","Noto Serif SC","Songti SC",serif;--bod
 html[data-sl="zh-tw"]{--display:"Cormorant","Noto Serif TC","Songti TC",serif;--body:"Golos Text","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
 html[data-sl="ja"]{--display:"Cormorant","Noto Serif JP","Hiragino Mincho ProN",serif;--body:"Golos Text","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-break:strict}
 html[data-sl="th"]{--display:"Cormorant","Noto Serif Thai",serif;--body:"Golos Text","Thonburi","Noto Sans Thai","Leelawadee UI",sans-serif}
+html[data-sl="hi"]{--display:"Cormorant","Noto Serif Devanagari",serif;--body:"Golos Text","Kohinoor Devanagari","Noto Sans Devanagari","Nirmala UI",sans-serif}
 html[data-sl] h1,html[data-sl] h2,html[data-sl] h3,html[data-sl] .coll .cl b{font-weight:700;letter-spacing:0;line-height:1.22}
-html[data-sl="th"] h1,html[data-sl="th"] h2,html[data-sl="th"] h3,html[data-sl="th"] .coll .cl b,html[data-sl="th"] .facts b{line-height:1.42}
+html[data-sl="th"] h1,html[data-sl="th"] h2,html[data-sl="th"] h3,html[data-sl="th"] .coll .cl b,html[data-sl="th"] .facts b,html[data-sl="hi"] h1,html[data-sl="hi"] h2,html[data-sl="hi"] h3,html[data-sl="hi"] .coll .cl b,html[data-sl="hi"] .facts b{line-height:1.42}
 html[data-sl] h1{font-size:clamp(33px,5.4vw,76px)}
 html[data-sl] h2{font-size:clamp(27px,3.8vw,48px)}
 html[data-sl] em{font-style:normal}

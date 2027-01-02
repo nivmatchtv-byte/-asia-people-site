@@ -2,7 +2,7 @@
    RU/EN/VI переключаются прямо на странице, остальные языки живут по своим адресам (/ko/, /zh/, …). */
 (function () {
   var BASE = '', IDX = '';
-  var ALL = [['ru', 'Русский', 'RU'], ['en', 'English', 'EN'], ['vi', 'Tiếng Việt', 'VI'], ['ko', '한국어', '한국어'], ['zh', '简体中文', '简中'], ['zh-tw', '繁體中文', '繁中'], ['ja', '日本語', '日本語'], ['th', 'ไทย', 'ไทย']];
+  var ALL = [['ru', 'Русский', 'RU'], ['en', 'English', 'EN'], ['vi', 'Tiếng Việt', 'VI'], ['ko', '한국어', '한국어'], ['zh', '简体中文', '简中'], ['zh-tw', '繁體中文', '繁中'], ['ja', '日本語', '日本語'], ['th', 'ไทย', 'ไทย'], ['hi', 'हिन्दी', 'हिन्दी'], ['id', 'Bahasa Indonesia', 'ID'], ['ms', 'Bahasa Melayu', 'MS']];
   var IN = { ru: 1, en: 1, vi: 1 }, h = document.documentElement;
   var path = h.getAttribute('data-path') || '/', own = h.getAttribute('data-sl') || '';
   function known(l) { return ALL.some(function (a) { return a[0] === l; }); }
@@ -15,6 +15,7 @@
     for (var i = 0; i < ls.length; i++) {
       var l = String(ls[i]).toLowerCase(), b = l.split('-')[0];
       if (b === 'zh') return /tw|hk|mo|hant/.test(l) ? 'zh-tw' : 'zh';
+      if (b === 'in') return 'id';
       if (b === 'be' || b === 'kk') return 'ru';
       if (known(b)) return b;
     }
