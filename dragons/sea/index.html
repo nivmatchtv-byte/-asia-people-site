@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="ru" data-l="ru">
+<html lang="ru" data-path="/dragons/sea/" data-l="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Лукбук «Морской дракон» · Sea Dragon lookbook · Asia People, Da Nang</title>
 <meta name="description" content="Sea Dragon lookbook by Asia People: all photos of the Sea Dragon set in viscose silk, sewn in Da Nang. Лукбук «Морской дракон». Lookbook Rồng Biển.">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<!--hl--><link rel="alternate" hreflang="x-default" href="https://asia-people.com/dragons/sea/"><link rel="alternate" hreflang="ko" href="https://asia-people.com/ko/dragons/sea/"><link rel="alternate" hreflang="zh-CN" href="https://asia-people.com/zh/dragons/sea/"><link rel="alternate" hreflang="zh-TW" href="https://asia-people.com/zh-tw/dragons/sea/"><link rel="alternate" hreflang="ja" href="https://asia-people.com/ja/dragons/sea/"><link rel="alternate" hreflang="th" href="https://asia-people.com/th/dragons/sea/"><!--/hl-->
 <link rel="canonical" href="https://asia-people.com/dragons/sea/">
 <link rel="icon" href="/logo.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Asia People"><meta property="og:url" content="https://asia-people.com/dragons/sea/">
@@ -56,10 +57,12 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted)}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.hero .pic img{max-height:none}.cap{padding:28px 16px 8px}.facts{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr 1fr;gap:6px}.card div{padding:10px 8px 12px}.card h3{font-size:20px}.card p{font-size:12px}.steps{grid-template-columns:1fr}.grid{columns:2;column-gap:6px}.ph{margin-bottom:6px}}
 </style>
 <script>try{if(location.search)history.replaceState(null,"",location.pathname+location.hash)}catch(e){}</script>
+<link rel="stylesheet" href="/lang.css">
+<script src="/lang.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="wm" href="/"><b>人</b> ASIA PEOPLE</a>
-<div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="vi" aria-pressed="false">VI</button></div></div></header>
+<div class="lsw"></div><script>APL.menu()</script></div></header>
 <main><section><div class="wrap" data-g>
  <p class="eyebrow"><a href="../#sea-dragon" style="text-decoration:none"><span data-t="ru">← Коллекция «Драконы»</span><span data-t="en">← Dragon collection</span><span data-t="vi">← Bộ sưu tập Rồng</span></a></p>
  <h1><span data-t="ru">Лукбук · Морской дракон</span><span data-t="en">Lookbook · Sea Dragon</span><span data-t="vi">Lookbook · Rồng Biển</span></h1>
@@ -70,7 +73,7 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted)}
 <footer><div class="wrap">© 2026 Asia People · <a href="/">asia-people.com</a></div></footer>
 <div class="lb" id="lb" role="dialog" aria-label="Photos"><div class="strip" id="strip"></div><div class="cnt" id="cnt"></div><button class="x" type="button" aria-label="Close">×</button><button class="pv" type="button" aria-label="Previous">‹</button><button class="nx" type="button" aria-label="Next">›</button></div>
 <script>
-{const L=["ru","en","vi"],root=document.documentElement,bs=document.querySelectorAll(".lang button");
+{const L=["ru","en","vi"],root=document.documentElement,bs=document.querySelectorAll("[data-lang]");
 function set(l){if(!L.includes(l))l="ru";root.dataset.l=l;root.lang=l;bs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===l)));try{localStorage.setItem("ap-lang",l)}catch(e){}}
 let s=location.hash.slice(1);if(!L.includes(s)){try{s=localStorage.getItem("ap-lang")||"ru"}catch(e){s="ru"}}set(s);
 bs.forEach(b=>b.addEventListener("click",()=>set(b.dataset.lang)));

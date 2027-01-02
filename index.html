@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-path="/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Asia People — Vietnamese silk clothing &amp; kimono in Da Nang | Шёлк, Дананг</title>
 <meta name="description" content="Asia People — silk clothing brand from Da Nang, Vietnam: kimonos, dresses, sets and shirts in Vietnamese silk, chiffon and cotton. Одежда из вьетнамского шёлка в Дананге. Quần áo lụa tại Đà Nẵng.">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<!--hl--><link rel="alternate" hreflang="x-default" href="https://asia-people.com/"><link rel="alternate" hreflang="ko" href="https://asia-people.com/ko/"><link rel="alternate" hreflang="zh-CN" href="https://asia-people.com/zh/"><link rel="alternate" hreflang="zh-TW" href="https://asia-people.com/zh-tw/"><link rel="alternate" hreflang="ja" href="https://asia-people.com/ja/"><link rel="alternate" hreflang="th" href="https://asia-people.com/th/"><!--/hl-->
 <link rel="canonical" href="https://asia-people.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Asia People">
@@ -297,6 +298,8 @@ h1 { line-height: 1.02; }
 </style>
 <script>/* короткий адрес: убираем хвосты ?fbclid, ?utm_… из Instagram и Google */
 try{if(location.search)history.replaceState(null,"",location.pathname+location.hash)}catch(e){}</script>
+<link rel="stylesheet" href="/lang.css">
+<script src="/lang.js"></script>
 </head>
 <body>
 <header class="top">
@@ -312,11 +315,7 @@ try{if(location.search)history.replaceState(null,"",location.pathname+location.h
       <button type="button" data-cur="USD" aria-pressed="false">$</button>
       <button type="button" data-cur="RUB" aria-pressed="false">₽</button>
     </div>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      <button type="button" data-lang="vi" aria-pressed="false">VI</button>
-    </div>
+    <div class="lsw"></div><script>APL.menu()</script>
     <button class="cart-btn" type="button" id="cart-open" aria-label="Корзина"><span class="t">Корзина</span><span class="n" id="cart-n" data-dyn>0</span></button>
   </div>
 </header>
@@ -537,7 +536,7 @@ window.I18N = (function () {
     texts.forEach(function (t) { t.node.nodeValue = t.lead + tr(t.key) + t.trail; });
     document.querySelectorAll('[data-ru-alt]').forEach(function (el) { el.alt = tr(el.dataset.ruAlt); });
     document.querySelectorAll('[data-ru-aria]').forEach(function (el) { el.setAttribute('aria-label', tr(el.dataset.ruAria)); });
-    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+    document.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     try { localStorage.setItem('ap-lang', lang); } catch (e) {}
     subs.forEach(function (f) { f(); });
   }
@@ -549,7 +548,7 @@ window.I18N = (function () {
       collect();
       var start = (location.hash || '').slice(1);
       if (LANGS.indexOf(start) < 0) { try { start = localStorage.getItem('ap-lang') || 'ru'; } catch (e) { start = 'ru'; } }
-      document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.lang); }); });
+      document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.lang); }); });
       apply(start);
     }
   };
