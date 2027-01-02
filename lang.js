@@ -1,7 +1,7 @@
 /* Языки сайта: меню выбора языка + автоматический язык при первом визите.
    RU/EN/VI переключаются прямо на странице, остальные языки живут по своим адресам (/ko/, /zh/, …). */
 (function () {
-  var BASE = '', IDX = '';
+  var BASE = '/nivmatchtv-byte/-asia-people-site/langs-preview', IDX = 'index.html';
   var ALL = [['ru', 'Русский', 'RU'], ['en', 'English', 'EN'], ['vi', 'Tiếng Việt', 'VI'], ['ko', '한국어', '한국어'], ['zh', '简体中文', '简中'], ['zh-tw', '繁體中文', '繁中'], ['ja', '日本語', '日本語'], ['th', 'ไทย', 'ไทย']];
   var IN = { ru: 1, en: 1, vi: 1 }, h = document.documentElement;
   var path = h.getAttribute('data-path') || '/', own = h.getAttribute('data-sl') || '';
