@@ -1,12 +1,13 @@
 .lsw{position:relative;font-family:"Golos Text","Segoe UI",Roboto,Arial,sans-serif}
 .lsw .lsw-b{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 10px;background:none;border:1px solid #3a3232;color:#f2ebe0;font-size:13px;font-weight:600;letter-spacing:.04em;line-height:1;cursor:pointer;white-space:nowrap}
 .lsw .lsw-b[aria-expanded="true"]{border-color:#e2464f}
-.lsw .lsw-m{position:absolute;top:calc(100% + 6px);right:0;min-width:172px;background:#1d1817;border:1px solid #3a3232;padding:6px 0;z-index:60;box-shadow:0 14px 34px rgba(0,0,0,.45);max-height:calc(100vh - 90px);overflow:auto}
+.lsw .lsw-m{position:absolute;top:calc(100% + 6px);right:0;width:360px;background:#1d1817;border:1px solid #3a3232;padding:6px 0;z-index:60;box-shadow:0 14px 34px rgba(0,0,0,.45);max-height:calc(100vh - 90px);overflow:auto}
+.lsw .lsw-m{display:grid;grid-template-columns:1fr 1fr}
 .lsw .lsw-m[hidden]{display:none}
-.lsw .lsw-m a,.lsw .lsw-m button{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:#d6cabe;text-decoration:none;font:500 16px/1.3 "Golos Text","Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0;padding:11px 16px 11px 13px;cursor:pointer}
+.lsw .lsw-m a,.lsw .lsw-m button{display:block;width:100%;text-align:start;background:none;border:0;border-left:3px solid transparent;color:#d6cabe;text-decoration:none;font:500 16px/1.3 "Golos Text","Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0;padding:11px 16px 11px 13px;cursor:pointer}
 .lsw .lsw-m [aria-pressed="true"]{color:#fff;border-left-color:#e2464f}
 @media(hover:hover){.lsw .lsw-m a:hover,.lsw .lsw-m button:hover{background:#2a2322;color:#fff}}
-@media(max-width:760px){.top .lsw{margin-left:auto}}
+@media(max-width:760px){.top .lsw{margin-left:auto;position:static}.top .wrap{position:relative}.lsw .lsw-m{top:54px;left:16px;right:16px;width:auto}}
 /* шрифты и переносы для языков с другой письменностью */
 html[data-sl]{--body:"Golos Text",-apple-system,"PingFang SC","Apple SD Gothic Neo","Hiragino Sans","Noto Sans CJK JP","Noto Sans",sans-serif}
 html[data-sl="ko"]{--display:"Cormorant","Noto Serif KR","AppleMyungjo",serif;--body:"Golos Text","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
@@ -21,3 +22,13 @@ html[data-sl] h1{font-size:clamp(33px,5.4vw,76px)}
 html[data-sl] h2{font-size:clamp(27px,3.8vw,48px)}
 html[data-sl] em{font-style:normal}
 html[data-sl] .eyebrow,html[data-sl] .btn,html[data-sl] .nav a,html[data-sl] .coll .cl small,html[data-sl] .coll .cl span.go,html[data-sl] .cart-btn{letter-spacing:.03em}
+/* арабский: справа налево */
+html[data-sl="ar"]{--display:"Noto Naskh Arabic","Geeza Pro",serif;--body:"Golos Text","Geeza Pro","Noto Sans Arabic","Segoe UI",sans-serif}
+html[dir="rtl"] *{letter-spacing:0!important}
+html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3,html[dir="rtl"] .coll .cl b,html[dir="rtl"] .facts b{line-height:1.45}
+html[dir="rtl"] .wm,html[dir="rtl"] .wordmark{direction:ltr;font-family:"Cormorant",Georgia,serif}
+html[dir="rtl"] .looks,html[dir="rtl"] .lb,html[dir="rtl"] .gal-main{direction:ltr}
+html[dir="rtl"] .nav{margin-left:0;margin-right:auto}
+html[dir="rtl"] .lsw .lsw-m{left:0;right:auto}
+html[dir="rtl"] .contact li a,html[dir="rtl"] .foot li a,html[dir="rtl"] .foot a[href*="maps"]{direction:ltr;unicode-bidi:isolate;display:inline-block}
+@media(max-width:760px){html[dir="rtl"] .top .lsw{margin-left:0;margin-right:auto}html[dir="rtl"] .nav{margin-right:0}html[dir="rtl"] .lsw .lsw-m{left:16px;right:16px}}
