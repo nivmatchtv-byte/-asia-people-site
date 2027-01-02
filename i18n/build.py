@@ -28,6 +28,8 @@ def prep(f):
     s=re.sub(r'<!--hl-->.*?<!--/hl-->\n?','',s,flags=re.S)
     s=s.replace('<link rel="canonical"',hl(p)+'\n<link rel="canonical"',1)
     if '/lang.js' not in s: s=s.replace('</head>','<link rel="stylesheet" href="/lang.css">\n<script src="/lang.js"></script>\n</head>',1)
+    if 'src="/cur.js"' not in s: s=s.replace('<script src="/lang.js"></script>','<script src="/lang.js"></script>\n<script src="/cur.js"></script>',1)
+    if 'class="csw"' not in s: s=s.replace('<div class="lsw"></div>','<div class="csw"></div><script>APC.menu()</script><div class="lsw"></div>',1)
     open(f,'w').write(s)
 
 def build(f,l):
@@ -123,7 +125,6 @@ def build(f,l):
         sub("e[lang === 'en' ? 0 : 1]","e[0]"); sub("LANGS.indexOf(l) >= 0 ? l : 'ru'",f"'{l}'")
         sub("document.documentElement.lang = lang;",'')
         if l=='ar': sub("if (I18N.lang() !== 'ru') return tr('расцветок');","if (I18N.lang() !== 'ru') return n > 10 ? 'لون' : tr('расцветок');")
-        if l=='ar': sub("function grp(n) { return String(n)","function grp(n) { return '\\u2066' + String(n)"); o=re.sub(r"(function grp\(n\).*?); }",r"\1 + '\\u2069'; }",o,count=1)
     else:
         a='const L=["ru","en","vi"]'; assert a in o,f
         o=o.replace(a,f'const L=["{l}"]').replace('if(!L.includes(l))l="ru";root.dataset.l=l;root.lang=l;',f'l="{l}";')

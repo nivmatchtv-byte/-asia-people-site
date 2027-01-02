@@ -299,6 +299,7 @@ h1 { line-height: 1.02; }
 try{if(location.search)history.replaceState(null,"",location.pathname+location.hash)}catch(e){}</script>
 <link href="/lang.css" rel="stylesheet"/>
 <script src="/lang.js"></script>
+<script src="/cur.js"></script>
 </head>
 <body>
 <header class="top">
@@ -309,11 +310,7 @@ try{if(location.search)history.replaceState(null,"",location.pathname+location.h
 <a data-nav="about" href="#about">Tentang kami</a>
 <a href="#contacts">Kontak</a>
 </nav>
-<div aria-label="Mata uang" class="lang cur-sw" role="group">
-<button aria-pressed="true" data-cur="VND" type="button">₫</button>
-<button aria-pressed="false" data-cur="USD" type="button">$</button>
-<button aria-pressed="false" data-cur="RUB" type="button">₽</button>
-</div>
+<div class="csw"></div><script>APC.menu()</script>
 <div class="lsw"></div><script>APL.menu()</script>
 <button aria-label="Tas belanja" class="cart-btn" id="cart-open" type="button"><span class="t">Tas belanja</span><span class="n" data-dyn="" id="cart-n">0</span></button>
 </div>
@@ -562,32 +559,9 @@ window.I18N = (function () {
   P.forEach(function (p) { byId[p.id] = p; });
   function $(s, r) { return (r || document).querySelector(s); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function grp(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
-  function vnd(n) { return grp(n) + ' ₫'; }
-  /* currency: prices are set in dong; dollars and roubles are converted at the live rate (fallback rates if offline) */
-  var RATE = { VND: 1, USD: 1 / 26300, RUB: 1 / 330 }, curr = 'VND';
-  try { var sv = JSON.parse(localStorage.getItem('ap-rates') || 'null'); if (sv && Date.now() - sv.t < 864e5) { RATE.USD = sv.USD; RATE.RUB = sv.RUB; } } catch (e) {}
-  try { curr = localStorage.getItem('ap-cur') || 'VND'; if (!RATE[curr]) curr = 'VND'; } catch (e) {}
-  function money(n) {
-    if (curr === 'USD') return '$' + grp(Math.round(n * RATE.USD));
-    if (curr === 'RUB') return grp(Math.round(n * RATE.RUB / 10) * 10) + ' ₽';
-    return vnd(n);
-  }
-  function setCur(c) {
-    curr = c; try { localStorage.setItem('ap-cur', c); } catch (e) {}
-    document.querySelectorAll('[data-cur]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.cur === c)); });
-    renderGrid(); renderCart(); if (cur && !$('[data-view="product"]').hidden) renderProduct(cur.id);
-  }
-  document.querySelectorAll('[data-cur]').forEach(function (b) { b.addEventListener('click', function () { setCur(b.dataset.cur); }); });
-  try {
-    fetch('https://open.er-api.com/v6/latest/VND').then(function (r) { return r.json(); }).then(function (d) {
-      if (d && d.rates && d.rates.USD && d.rates.RUB) {
-        RATE.USD = d.rates.USD; RATE.RUB = d.rates.RUB;
-        try { localStorage.setItem('ap-rates', JSON.stringify({ t: Date.now(), USD: RATE.USD, RUB: RATE.RUB })); } catch (e) {}
-        if (curr !== 'VND') setCur(curr);
-      }
-    }).catch(function () {});
-  } catch (e) {}
+  /* валюты и пересчёт цен: /cur.js */
+  var vnd = APC.vnd, money = APC.money;
+  APC.on(function () { renderGrid(); renderCart(); if (cur && !$('[data-view="product"]').hidden) renderProduct(cur.id); });
   function plural(n) { var a = n % 10, b = n % 100; if (I18N.lang() !== 'ru') return tr('расцветок'); return a === 1 && b !== 11 ? tr('расцветка') : (a >= 2 && a <= 4 && (b < 12 || b > 14) ? tr('расцветки') : tr('расцветок')); }
   function fabLine(p) { return p.cap === 't' ? tr('Хлопок · футболка') : tr(p.fab) + ' · ' + tr(p.cap === 'm' ? 'Мужское' : 'Женское'); }
 
@@ -701,7 +675,7 @@ window.I18N = (function () {
   }
   function orderText() {
     var lines = cart.map(function (l, i) { var p = byId[l.id]; return (i + 1) + '. ' + tr(p.name) + ', ' + tr(p.cols[l.c].n) + ', ' + tr('Размер') + ' ' + l.s + ' × ' + l.q + ' ' + tr('шт.') + ' = ' + vnd(p.price * l.q); });
-    return tr('Заказ Asia People') + '\n\n' + lines.join('\n') + '\n\n' + tr('Итого') + ': ' + vnd(total()) + (curr !== 'VND' ? ' (≈ ' + money(total()) + ')' : '') + '\n\n' +
+    return tr('Заказ Asia People') + '\n\n' + lines.join('\n') + '\n\n' + tr('Итого') + ': ' + vnd(total()) + (APC.code() !== 'VND' ? ' (≈ ' + money(total()) + ')' : '') + '\n\n' +
       tr('Покупатель') + ': ' + form.name + '\n' + tr('Контакт') + ': ' + form.contact + (form.addr ? '\n' + tr('Адрес') + ': ' + form.addr : '') + (form.note ? '\n' + tr('Комментарий') + ': ' + form.note : '');
   }
   function renderCart() {
@@ -713,7 +687,7 @@ window.I18N = (function () {
       return '<div class="line"><img src="' + c.t + '" alt=""><div><strong>' + esc(tr(p.name)) + '</strong><p class="meta">' + esc(tr(c.n)) + ' · ' + tr('Размер') + ' ' + l.s + '</p><p class="meta">' + money(p.price) + '</p>' +
         '<div class="ctl"><div class="qty"><button type="button" data-l="' + i + '" data-d="-1" aria-label="−">−</button><output>' + l.q + '</output><button type="button" data-l="' + i + '" data-d="1" aria-label="+">+</button></div><button class="rm" type="button" data-rm="' + i + '">' + tr('Удалить') + '</button></div></div></div>';
     }).join('') +
-      '<div class="total"><span>' + tr('Итого') + '</span><span>' + money(total()) + '</span></div>' + (curr !== 'VND' ? '<p class="note">' + tr('Оплата в донгах') + ': ' + vnd(total()) + '. ' + tr('Цены в долларах и рублях — по текущему курсу, примерно.') + '</p>' : '') +
+      '<div class="total"><span>' + tr('Итого') + '</span><span>' + money(total()) + '</span></div>' + (APC.code() !== 'VND' ? '<p class="note">' + tr('Оплата в донгах') + ': ' + vnd(total()) + '. ' + APC.note() + '</p>' : '') +
       '<div class="form"><h3>' + tr('Оформление заказа') + '</h3>' +
       '<label>' + tr('Имя') + '<input id="f-name" autocomplete="name" value="' + esc(form.name) + '"></label>' +
       '<label>' + tr('Телефон или ник в мессенджере') + '<input id="f-contact" autocomplete="tel" value="' + esc(form.contact) + '"></label>' +
@@ -760,7 +734,6 @@ window.I18N = (function () {
   window.addEventListener('hashchange', function () { setTimeout(playHero, 50); });
   window.addEventListener('hashchange', route);
   I18N.on(function () { renderGrid(); renderCart(); if (!$('[data-view="product"]').hidden) renderProduct(cur.id); });
-  document.querySelectorAll('[data-cur]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.cur === curr)); });
   I18N.init();
   route();
 })();
